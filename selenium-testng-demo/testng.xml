@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org">
+<suite name="QA Automation Suite">
+    <test name="Login Feature Tests">
+        <classes>
+            <class name="com.example.runners.TestRunner"/>
+        </classes>
+    </test>
+</suite>
