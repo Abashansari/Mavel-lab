@@ -5,6 +5,7 @@ import io.cucumber.java.en.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import java.time.Duration;
 
@@ -13,10 +14,20 @@ public class LoginSteps {
 
     @Given("the user is on the SauceDemo login page")
     public void openLoginPage() {
-        driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        
+        // Runs headless in CI/CD when '-Dheadless=true' is passed, or visible on your laptop by default
+        if ("true".equalsIgnoreCase(System.getProperty("headless"))) {
+            options.addArguments("--headless=new");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
+            options.addArguments("--window-size=1920,1080");
+        }
+
+        driver = new ChromeDriver(options);
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-        driver.get("https://saucedemo.com");
+        driver.get("https://www.saucedemo.com");
     }
 
     @When("the user enters username {string} and password {string}")

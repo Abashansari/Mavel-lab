@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout Code') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Run Automated Tests') {
+            steps {
+                dir('selenium-testng-demo') {
+                    bat 'mvn clean test -Dheadless=true'
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'selenium-testng-demo/target/cucumber-reports/report.html', allowEmptyArchive: true
+        }
+    }
+}
